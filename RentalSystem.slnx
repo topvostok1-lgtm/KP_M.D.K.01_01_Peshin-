@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RentalSystem/RentalSystem.csproj" />
+  <Project Path="RentalSystem_Peshin/RentalSystem_Peshin.csproj" Id="57e6e330-26cc-4cf9-b703-77ee991bb6f9" />
+</Solution>
