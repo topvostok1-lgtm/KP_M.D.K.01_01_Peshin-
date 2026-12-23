@@ -1,31 +1,39 @@
-﻿<Window x:Class="RentalSystem_Peshin.Windows.RentalsWindow"
+﻿<Window x:Class="RentalSystem_Peshin.RentalsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Расписание аренд"
-        Height="560" Width="980"
+        Height="560" Width="1040"
         WindowStartupLocation="CenterScreen">
     <DockPanel Margin="10">
         <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-            <TextBlock Text="Товар" VerticalAlignment="Center"/>
-            <ComboBox x:Name="cbProduct" Width="130" Margin="3"
-                      DisplayMemberPath="Name" SelectedValuePath="Id"/>
-            <TextBlock Text="Покупатель" VerticalAlignment="Center"/>
-            <ComboBox x:Name="cbCustomer" Width="120" Margin="3"
-                      DisplayMemberPath="Name" SelectedValuePath="Id"/>
-            <TextBlock Text="Филиал" VerticalAlignment="Center"/>
-            <ComboBox x:Name="cbBranch" Width="110" Margin="3"
-                      DisplayMemberPath="Name" SelectedValuePath="Id"/>
-            <TextBlock Text="Начало" VerticalAlignment="Center"/>
+            <TextBlock Text="Товар:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="cbProduct" Width="140" Margin="3" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+            <TextBlock Text="Покупатель:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="cbCustomer" Width="130" Margin="3" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+            <TextBlock Text="Филиал:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="cbBranch" Width="120" Margin="3" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+            <TextBlock Text="Начало:" VerticalAlignment="Center"/>
             <DatePicker x:Name="dpStart" Width="100" Margin="3"/>
-            <TextBlock Text="Конец" VerticalAlignment="Center"/>
+            <TextBlock Text="Окончание:" VerticalAlignment="Center"/>
             <DatePicker x:Name="dpEnd" Width="100" Margin="3"/>
-            <TextBlock Text="Кол-во" VerticalAlignment="Center"/>
+            <TextBlock Text="Кол-во:" VerticalAlignment="Center"/>
             <TextBox x:Name="rQty" Width="45" Margin="3"/>
             <Button Content="Выдать (добавить)" Click="Add_Click" Margin="3"/>
             <Button x:Name="btnUpdate" Content="Изменить" Click="Update_Click" Margin="3"/>
             <Button x:Name="btnDel" Content="Удалить" Click="Del_Click" Margin="3"/>
         </WrapPanel>
-        <DataGrid x:Name="grid" AutoGenerateColumns="True" IsReadOnly="True"
-                  SelectionChanged="Grid_SelectionChanged"/>
+        <DataGrid x:Name="grid" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionChanged="Grid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Код" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Товар" Binding="{Binding ProductName}" Width="170"/>
+                <DataGridTextColumn Header="Покупатель" Binding="{Binding CustomerName}" Width="150"/>
+                <DataGridTextColumn Header="Филиал" Binding="{Binding BranchName}" Width="130"/>
+                <DataGridTextColumn Header="Сотрудник" Binding="{Binding EmployeeName}" Width="160"/>
+                <DataGridTextColumn Header="Начало" Binding="{Binding StartDate, StringFormat={}{0:dd.MM.yyyy}}" Width="95"/>
+                <DataGridTextColumn Header="Окончание" Binding="{Binding EndDate, StringFormat={}{0:dd.MM.yyyy}}" Width="95"/>
+                <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
     </DockPanel>
 </Window>

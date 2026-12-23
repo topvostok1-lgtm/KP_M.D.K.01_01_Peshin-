@@ -1,10 +1,11 @@
-﻿using System.Net.Http.Json;
+﻿using RentalSystem.Models;
+using RentalSystem_Peshin.Helpers;
+using System.Globalization;
+using System.Net.Http.Json;
 using System.Windows;
 using System.Windows.Controls;
-using RentalSystem.Models;
-using RentalSystem_Peshin.Helpers;
 
-namespace RentalSystem_Peshin.Windows
+namespace RentalSystem_Peshin
 {
     public partial class ProductsWindow : Window
     {
@@ -17,6 +18,14 @@ namespace RentalSystem_Peshin.Windows
             isAdmin = admin;
             if (!admin) tools.Visibility = Visibility.Collapsed;
             Loaded += async (_, _) => await LoadAsync();
+        }
+
+        private decimal ParsePrice(string s)
+        {
+            s = (s ?? "").Replace(',', '.').Trim();
+            if (decimal.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out var val))
+                return Math.Round(val, 2);
+            return 0;
         }
 
         private async Task LoadAsync()
@@ -32,7 +41,7 @@ namespace RentalSystem_Peshin.Windows
                 selectedId = p.Id;
                 pName.Text = p.Name;
                 pGenre.Text = p.Genre;
-                pPrice.Text = p.Price.ToString();
+                pPrice.Text = p.Price.ToString("0.##", CultureInfo.CurrentCulture);
                 pQty.Text = p.Quantity.ToString();
                 pDesc.Text = p.Description;
             }
@@ -45,7 +54,7 @@ namespace RentalSystem_Peshin.Windows
             {
                 Name = pName.Text,
                 Genre = pGenre.Text,
-                Price = decimal.TryParse(pPrice.Text, out var pr) ? pr : 0,
+                Price = ParsePrice(pPrice.Text),
                 Quantity = int.TryParse(pQty.Text, out var q) ? q : 0,
                 Description = pDesc.Text
             };
@@ -61,7 +70,7 @@ namespace RentalSystem_Peshin.Windows
                 Id = selectedId,
                 Name = pName.Text,
                 Genre = pGenre.Text,
-                Price = decimal.TryParse(pPrice.Text, out var pr) ? pr : 0,
+                Price = ParsePrice(pPrice.Text),
                 Quantity = int.TryParse(pQty.Text, out var q) ? q : 0,
                 Description = pDesc.Text
             };

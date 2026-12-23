@@ -1,10 +1,10 @@
-﻿using System.Net.Http.Json;
+﻿using RentalSystem.Models;
+using RentalSystem_Peshin.Helpers;
+using System.Net.Http.Json;
 using System.Windows;
 using System.Windows.Controls;
-using RentalSystem.Models;
-using RentalSystem_Peshin.Helpers;
 
-namespace RentalSystem_Peshin.Windows
+namespace RentalSystem_Peshin
 {
     public partial class EmployeesWindow : Window
     {

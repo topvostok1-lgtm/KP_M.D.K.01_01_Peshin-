@@ -1,11 +1,10 @@
-﻿using DocumentFormat.OpenXml.Bibliography;
-using RentalSystem.Models;
+﻿using RentalSystem.Models;
 using RentalSystem_Peshin.Helpers;
 using System.Net.Http.Json;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace RentalSystem_Peshin.Windows
+namespace RentalSystem_Peshin
 {
     public partial class BranchesWindow : Window
     {

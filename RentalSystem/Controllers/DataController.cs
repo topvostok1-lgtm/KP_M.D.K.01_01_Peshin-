@@ -23,6 +23,7 @@ namespace RentalSystem.Controllers
         [Authorize(Roles = "Admin")]
         public IActionResult AddProduct(Product p)
         {
+            p.Price = Math.Round(p.Price, 2);
             _db.Products.Add(p);
             _db.SaveChanges();
             return Ok(p);
@@ -36,7 +37,7 @@ namespace RentalSystem.Controllers
             if (x == null) return NotFound();
             x.Name = p.Name;
             x.Genre = p.Genre;
-            x.Price = p.Price;
+            x.Price = Math.Round(p.Price, 2);
             x.Quantity = p.Quantity;
             x.Description = p.Description;
             _db.SaveChanges();
@@ -175,7 +176,7 @@ namespace RentalSystem.Controllers
             return Ok();
         }
 
-        // аренды (один единственный метод GetRentals!)
+        // аренды
         [HttpGet("rentals")]
         public IActionResult GetRentals()
         {
@@ -271,13 +272,13 @@ namespace RentalSystem.Controllers
             var wb = new XLWorkbook();
             var ws = wb.Worksheets.Add("Аренды");
 
-            ws.Cell(1, 1).Value = "ID";
+            ws.Cell(1, 1).Value = "Код";
             ws.Cell(1, 2).Value = "Товар";
             ws.Cell(1, 3).Value = "Покупатель";
             ws.Cell(1, 4).Value = "Филиал";
             ws.Cell(1, 5).Value = "Сотрудник";
             ws.Cell(1, 6).Value = "Начало";
-            ws.Cell(1, 7).Value = "Конец";
+            ws.Cell(1, 7).Value = "Окончание";
             ws.Cell(1, 8).Value = "Кол-во";
 
             for (int i = 0; i < rentals.Count; i++)

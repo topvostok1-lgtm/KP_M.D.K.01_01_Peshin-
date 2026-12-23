@@ -1,4 +1,6 @@
-﻿namespace RentalSystem.Models
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace RentalSystem.Models
 {
     public class Employee
     {
@@ -9,5 +11,8 @@
         public string Login { get; set; } = "";
         public string Password { get; set; } = "";
         public string Role { get; set; } = "Manager";
+
+        [NotMapped]
+        public string RoleRu => Role == "Admin" ? "Администратор" : "Менеджер";
     }
 }
