@@ -1,0 +1,20 @@
+﻿<Window x:Class="RentalSystem_Peshin.Windows.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Панель администратора"
+        Height="520" Width="600"
+        WindowStartupLocation="CenterScreen"
+        Background="#F1F5F9">
+    <StackPanel Margin="30">
+        <TextBlock x:Name="lblInfo" FontSize="18" FontWeight="Bold" Foreground="#0F172A"/>
+        <TextBlock Text="Панель администратора" Foreground="#64748B" Margin="0,4,0,20"/>
+
+        <Button Content="Товары" Height="42" Margin="0,0,0,10" Background="#2563EB" Foreground="White" BorderThickness="0" Click="Products_Click"/>
+        <Button Content="Покупатели" Height="42" Margin="0,0,0,10" Background="#2563EB" Foreground="White" BorderThickness="0" Click="Customers_Click"/>
+        <Button Content="Сотрудники" Height="42" Margin="0,0,0,10" Background="#2563EB" Foreground="White" BorderThickness="0" Click="Employees_Click"/>
+        <Button Content="Филиалы" Height="42" Margin="0,0,0,10" Background="#2563EB" Foreground="White" BorderThickness="0" Click="Branches_Click"/>
+        <Button Content="Аренды (расписание)" Height="42" Margin="0,0,0,10" Background="#2563EB" Foreground="White" BorderThickness="0" Click="Rentals_Click"/>
+        <Button Content="Экспорт аренд в Excel" Height="42" Margin="0,0,0,10" Background="#16A34A" Foreground="White" BorderThickness="0" Click="Excel_Click"/>
+        <Button Content="Выйти" Height="36" Background="#DC2626" Foreground="White" BorderThickness="0" Click="Logout_Click"/>
+    </StackPanel>
+</Window>

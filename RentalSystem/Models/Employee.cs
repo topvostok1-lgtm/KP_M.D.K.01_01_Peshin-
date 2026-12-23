@@ -7,7 +7,7 @@
         public string Position { get; set; } = "";
         public DateTime BirthDate { get; set; }
         public string Login { get; set; } = "";
-        public string Password { get; set; } = ""; 
+        public string Password { get; set; } = "";
         public string Role { get; set; } = "Manager";
     }
 }
